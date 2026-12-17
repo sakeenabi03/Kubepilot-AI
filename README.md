@@ -1,9 +1,305 @@
 
-# Kubepilot-AI
+# KubePilot AI — Intelligent Kubernetes Upgrade Readiness Platform
 
-> **Interactive web dashboard for Kubernetes upgrade AI-feasibility assessments.**  
-> Kubepilot-AI wraps a 17-step Senior Platform Engineer review agent with a FastAPI backend and real-time browser UI, turning raw `kubectl` cluster telemetry and Google Gemini analysis into a structured, actionable upgrade report.
+\<p align="center">   \<strong>Know the risks before you upgrade.\</strong>   \<br />   An AI-powered Kubernetes upgrade readiness and compatibility assessment platform with a real-time web dashboard.   \<br />\<br />   \<a href="[https://github.com/sakeenabi03/Kubepilot-AI](https://github.com/sakeenabi03/Kubepilot-AI)">     \<img src="[https://img.shields.io/badge/GitHub-KubePilot%20AI-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-KubePilot%20AI-181717?style=for-the-badge\&logo=github)" alt="GitHub" />   \</a>   \<img src="[https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" alt="Python" />   \<img src="[https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge\&logo=fastapi\&logoColor=white)" alt="FastAPI" />   \<img src="[https://img.shields.io/badge/Kubernetes-Integration-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white](https://img.shields.io/badge/Kubernetes-Integration-326CE5?style=for-the-badge\&logo=kubernetes\&logoColor=white)" alt="Kubernetes" />   \<img src="[https://img.shields.io/badge/AI-Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white](https://img.shields.io/badge/AI-Google%20Gemini-8E75B2?style=for-the-badge\&logo=googlegemini\&logoColor=white)" alt="Google Gemini" /> \</p>
 
+---
+
+## Overview
+
+Kubernetes upgrades are essential for maintaining security, performance, and access to the latest platform capabilities. However, upgrading a production cluster without understanding its existing workloads, APIs, controllers, and infrastructure dependencies can introduce significant operational risks.
+
+**KubePilot AI** is an AI-powered Kubernetes upgrade readiness assessment platform that helps engineers understand these risks before initiating an upgrade.
+
+It connects to a live Kubernetes cluster, collects real cluster information through `kubectl`, and performs a comprehensive **17-step compatibility and risk assessment** using Google Gemini.
+
+Unlike traditional command-line assessment tools, KubePilot AI provides an interactive web dashboard where engineers can monitor assessment progress, inspect individual checks, investigate failures, rerun unsuccessful steps, and review a consolidated upgrade readiness report.
+
+The platform combines deterministic Python-based scoring with AI-driven technical analysis to produce actionable insights into Kubernetes upgrade feasibility.
+
+> **The goal:** Transform Kubernetes upgrade planning from a manual, time-consuming investigation into an intelligent, transparent, and data-driven assessment process.
+
+## Key Highlights
+
+| Capability                      | Description                                                                            |
+| ------------------------------- | -------------------------------------------------------------------------------------- |
+| Live Cluster Discovery       | Collects actual Kubernetes cluster information using kubectl.                          |
+| AI-Powered Analysis          | Uses Google Gemini to analyze compatibility issues and upgrade risks.                  |
+| 17-Step Assessment           | Performs a comprehensive review across 17 assessment areas.                            |
+| Interactive Web Dashboard    | Monitor and manage assessments through a browser-based interface.                      |
+| Real-Time Progress            | Streams individual assessment updates through WebSockets.                              |
+| Individual Step Re-execution | Rerun failed assessment steps without restarting the entire assessment.                |
+| Failure Isolation           | An unsuccessful command does not prevent the remaining checks from executing.          |
+| Deterministic Scoring        | Calculates readiness and confidence scores using Python-based logic.                   |
+| Automated Reporting          | Generates detailed Markdown reports for every assessment.                              |
+| Read-Only Cluster Inspection | Uses read-only Kubernetes inspection commands rather than modifying cluster resources. |
+
+---
+
+## Application Preview
+
+KubePilot AI provides a centralized interface for configuring, monitoring, and reviewing Kubernetes upgrade assessments.
+
+### 1. Assessment Configuration & Live Progress
+
+Configure the source and target Kubernetes versions and monitor the initial assessment steps.
+
+
+
+### 2. Assessment Execution & Failure Isolation
+
+Monitor the remaining assessment steps, inspect command execution results, and rerun individual failed checks.
+
+
+
+### 3. Final Assessment & Readiness Report
+
+Review the final upgrade decision, readiness score, confidence score, risk findings, and detailed AI-generated assessment report.
+
+
+
+### 🎬 Working Demo
+
+See KubePilot AI in action:
+
+[▶ Watch the complete application demo](docs/demo.mp4)
+
+---
+
+## How It Works
+
+KubePilot AI follows a structured assessment workflow that combines live Kubernetes data collection, AI-driven compatibility analysis, deterministic scoring, and automated report generation.
+
+```mermaid
+flowchart TD
+    A["Web Dashboard"] --> B["Configure Upgrade"]
+    B --> C["FastAPI Backend"]
+    C --> D["Assessment Runner"]
+
+    D --> E["Kubernetes Cluster"]
+    D --> F["Google Gemini"]
+
+    E --> G["Live Cluster Data"]
+    G --> F
+
+    F --> H["17-Step Assessment"]
+    H --> I["Assessment Results"]
+
+    I --> J["Deterministic Scoring"]
+    I --> K["Markdown Report Generator"]
+
+    J --> L["Final Upgrade Readiness"]
+    K --> L
+
+    L --> M["Dashboard Results"]
+
+    C -.-> N["WebSocket Progress Updates"]
+    N -.-> A
+```
+
+### Assessment Workflow
+
+1. **Configure:** Enter the current Kubernetes version and the desired target version.
+2. **Discover:** Connect to the selected Kubernetes cluster using the configured kubeconfig.
+3. **Collect:** Execute read-only Kubernetes commands to gather cluster state and component information.
+4. **Analyze:** Send collected information to Google Gemini for compatibility and upgrade-risk analysis.
+5. **Monitor:** Stream assessment progress to the frontend using WebSockets.
+6. **Recover:** Isolate failed checks and allow individual steps to be rerun.
+7. **Evaluate:** Calculate deterministic readiness and confidence scores.
+8. **Generate:** Assemble a comprehensive Markdown assessment report.
+9. **Review:** Display the final assessment and recommendations in the dashboard.
+
+---
+
+## The 17-Step Kubernetes Upgrade Assessment
+
+KubePilot AI performs a structured 17-step assessment to identify potential compatibility issues and upgrade-related risks.
+
+Each step focuses on a specific area of the Kubernetes environment.
+
+| #  | Assessment Area          | What It Evaluates                                                                            |
+| -- | ------------------------ | -------------------------------------------------------------------------------------------- |
+| 01 | Cluster Information      | Kubernetes version, nodes, operating system, container runtime, and cluster configuration.   |
+| 02 | Workload Inventory       | Deployments, StatefulSets, DaemonSets, Jobs, CronJobs, and workload health.                  |
+| 03 | CRD Discovery            | Installed Custom Resource Definitions and their API versions.                                |
+| 04 | Controller Detection     | Kubernetes controllers, operators, add-ons, and component versions.                          |
+| 05 | Release Note Analysis    | Important changes, breaking changes, and upgrade considerations between Kubernetes versions. |
+| 06 | Removed API Analysis     | Kubernetes APIs removed in the proposed upgrade path.                                        |
+| 07 | Deprecated API Analysis  | Deprecated APIs that may affect existing applications and manifests.                         |
+| 08 | CRD Compatibility        | CRD schemas, version compatibility, storage versions, and conversion considerations.         |
+| 09 | Controller Compatibility | Compatibility of installed controllers and operators with the target version.                |
+| 10 | Admission Webhooks       | Webhook configurations, API compatibility, TLS, and failure policies.                        |
+| 11 | Networking               | CNI, CoreDNS, kube-proxy, ingress, and network-related considerations.                       |
+| 12 | Storage                  | StorageClasses, persistent volumes, CSI drivers, and storage compatibility.                  |
+| 13 | Security                 | Pod Security Admission, RBAC, privileged workloads, and security-related changes.            |
+| 14 | Runtime Compatibility    | Container runtime, CRI compatibility, operating system, and kernel considerations.           |
+| 15 | Resource Pressure        | CPU and memory availability, resource utilisation, and potential workload disruption.        |
+| 16 | Upgrade Simulation       | Consolidated evaluation of component compatibility and potential upgrade failure scenarios.  |
+| 17 | Final Assessment         | Overall upgrade readiness, confidence, risk analysis, and executive summary.                 |
+
+### Assessment Output
+
+The final assessment consolidates the findings into:
+
+- Upgrade readiness decision.
+- Readiness score.
+- Assessment confidence score.
+- Identified compatibility issues.
+- Risk analysis and potential failure scenarios.
+- Recommended actions before upgrading.
+- Detailed technical explanations.
+- Executive summary.
+
+---
+
+## Core Features
+
+### 1. Live Kubernetes Cluster Integration
+
+KubePilot AI connects to an existing Kubernetes environment through the user's kubeconfig.
+
+It collects real cluster information using `kubectl` commands rather than relying entirely on manually supplied configuration.
+
+This enables the assessment to evaluate the actual state of the cluster.
+
+### 2. AI-Powered Compatibility Analysis
+
+Google Gemini analyzes the collected Kubernetes information to identify potential incompatibilities, deprecated APIs, breaking changes, and upgrade-related risks.
+
+The AI analysis follows structured prompts designed to reduce unsupported assumptions.
+
+When information is missing or a command fails, the assessment can report unknown or error conditions instead of treating unavailable information as verified facts.
+
+### 3. Real-Time Web Dashboard
+
+The application provides a browser-based interface for managing Kubernetes upgrade assessments.
+
+Users can:
+
+- Configure source and target Kubernetes versions.
+- Start an assessment.
+- Monitor individual assessment steps.
+- View command execution information.
+- Inspect successful and failed checks.
+- Review final readiness and confidence scores.
+- Read the generated assessment report.
+
+### 4. Real-Time Assessment Monitoring
+
+Assessment progress is streamed from the FastAPI backend to the frontend through WebSockets.
+
+Each assessment step displays its execution status, allowing users to understand what the system is currently checking.
+
+### 5. Failure Isolation & Individual Step Re-execution
+
+A failed Kubernetes command should not invalidate the entire assessment.
+
+KubePilot AI isolates failures at the individual step level.
+
+For example, if a metrics-related command fails because the Metrics API is unavailable:
+
+- The affected step is marked as failed.
+- The exact command error is captured.
+- The remaining assessment steps continue.
+- Users can rerun the failed step using the dashboard.
+
+This avoids unnecessary full assessment restarts.
+
+### 6. Deterministic Readiness & Confidence Scoring
+
+KubePilot AI separates scoring calculations from LLM-generated recommendations.
+
+Python-based scoring logic evaluates assessment findings and calculates the readiness score, while confidence reflects the completeness of the assessment.
+
+This helps ensure that scores are consistent across repeated assessments with equivalent findings and execution results.
+
+### 7. Automated Markdown Reports
+
+Every completed assessment generates a Markdown report containing the assessment findings and final results.
+
+Reports are saved locally and can be used for technical review, documentation, and upgrade planning.
+
+---
+
+## Using KubePilot AI
+
+### Step 1: Configure the Assessment
+
+Open the web dashboard and provide:
+
+- **Source Version:** Your current Kubernetes version.
+- **Target Version:** The Kubernetes version you want to evaluate upgrading to.
+- **Kubeconfig:** Optionally provide a custom kubeconfig path if you are not using the default configuration.
+
+### Step 2: Start the Assessment
+
+Click the Start Assessment button.
+
+The backend connects to the Kubernetes cluster and begins collecting information.
+
+### Step 3: Monitor the 17 Assessment Steps
+
+Watch the assessment progress directly from the dashboard.
+
+Each step provides information about its execution, including the relevant `kubectl` command and its current status.
+
+### Step 4: Investigate Failed Steps
+
+If an individual check fails:
+
+- Inspect the error displayed on the corresponding step.
+- Understand which command failed.
+- Use the Re-run this step action to execute that check again.
+
+The remaining assessment steps can continue independently.
+
+### Step 5: Review the Final Results
+
+Once the assessment is complete, review:
+
+- Overall upgrade decision.
+- Readiness score.
+- Confidence score.
+- Identified risks.
+- Compatibility findings.
+- AI-generated technical recommendations.
+- Detailed Markdown assessment report.
+
+---
+
+## API Reference
+
+KubePilot AI exposes REST endpoints through FastAPI and uses WebSockets for real-time assessment updates.
+
+### Available Endpoints
+
+| Method | Endpoint         | Description                                                                                            |
+| ------ | ---------------- | ------------------------------------------------------------------------------------------------------ |
+| GET    | `/api/steps`     | Retrieves the 17 assessment steps and their associated command information.                            |
+| POST   | `/api/assess`    | Initiates a Kubernetes upgrade assessment.                                                             |
+
+
+### Retrieve Assessment Steps
+
+```bash
+curl http://localhost:8000/api/steps
+```
+
+### Start an Assessment
+
+```bash
+curl -X POST http://localhost:8000/api/assess \
+  -H "Content-Type: application/json" \
+  -d '{"source":"1.36","target":"1.37"}'
+```
+
+### WebSocket Progress
+
+```text
+/ws/progress
+```
+
+The frontend uses the WebSocket connection to receive assessment progress events from the backend.
 ---
 
 ## Screenshots
@@ -258,7 +554,7 @@ All credentials live in `.env.gemini` (which is gitignored). Never commit real A
 
 | Variable | Required | Default | Description |
 |---|---|---|---|
-| `GEMINI_API_KEY` | ✅ Yes | — | API key from [Google AI Studio](https://aistudio.google.com/apikey) |
+| `GEMINI_API_KEY` | Yes | — | API key from [Google AI Studio](https://aistudio.google.com/apikey) |
 | `GEMINI_BASE_URL` | No | `https://generativelanguage.googleapis.com/v1beta/openai/` | OpenAI-compatible Gemini endpoint (keep trailing `/`) |
 | `GEMINI_MODEL` | No | `gemini-3.5-flash-lite` | Model ID |
 | `GEMINI_MAX_TOKENS` | No | `4096` | Max response tokens per call |
@@ -266,35 +562,67 @@ All credentials live in `.env.gemini` (which is gitignored). Never commit real A
 
 ---
 
-## How Scores Are Calculated
+## Understanding Assessment Scores
 
-### Confidence Score
+KubePilot AI uses separate calculations for assessment confidence and upgrade readiness.
+
+### 1. Confidence Score
+
+The confidence score represents the percentage of successfully completed assessment steps.
+
+**Formula:**
 
 ```python
-round((successful_steps / total_steps) * 100)
+confidence_score = round(
+    (successful_steps / total_steps) * 100
+)
 ```
 
-Confidence reflects the percentage of successfully completed assessment steps.
+For example:
 
-### Readiness Score
+If 16 out of 17 steps complete successfully:
 
-Starts at 100 and applies deduplicated penalties across the full report:
+```text
+Confidence Score = (16 / 17) × 100
 
-| Finding | Penalty |
-|---|---:|
-| Degraded workloads (MinimumReplicasUnavailable / 0/1 ready / 0/2 ready) | -15 |
-| CrashLoopBackOff | -15 |
-| Version mismatch (source vs live cluster) | -10 |
-| Missing Pod Security Admission (PSA) labels | -10 |
-| Deprecated v1beta1 in admissionReviewVersions | -5 |
+Confidence Score ≈ 94%
+```
 
-### Decision Thresholds
+A lower confidence score indicates that some assessment information could not be collected or verified.
 
-| Readiness Score | Decision |
-|---|---|
-| ≥ 90 | APPROVED |
-| ≥ 70 | CONDITIONAL |
-| < 70 | NOT RECOMMENDED |
+### 2. Readiness Score
+
+The readiness score starts at 100 and applies penalties for identified findings.
+
+Penalties are deduplicated across the report.
+
+| Finding                                           | Penalty |
+| ------------------------------------------------- | ------: |
+| Degraded workloads                                |     -15 |
+| CrashLoopBackOff                                  |     -15 |
+| Source version mismatch                           |     -10 |
+| Missing Pod Security Admission labels             |     -10 |
+| Deprecated `v1beta1` in admission review versions |      -5 |
+
+**Formula:**
+
+```text
+Readiness Score = 100 - Total Applicable Penalties
+```
+
+The score is bounded by the application's scoring implementation.
+
+### 3. Upgrade Decision
+
+The readiness score determines the final assessment classification.
+
+| Readiness Score | Decision        | Interpretation                                                   |
+| --------------- | --------------- | ---------------------------------------------------------------- |
+| 90–100          | APPROVED        | No significant readiness issues identified by the scoring rules. |
+| 70–89           | CONDITIONAL     | Remediation or further investigation is recommended.             |
+| Below 70        | NOT RECOMMENDED | Significant readiness concerns exist.                            |
+
+> **Note:** An APPROVED assessment is not a guarantee of a successful upgrade. Engineers should review all findings, verify external component compatibility, and perform appropriate testing before proceeding.
 
 ---
 
@@ -366,3 +694,32 @@ Kubepilot-AI/
 ├── README.md
 └── requirements.txt
 ```
+---
+
+## References
+
+- [Kubernetes Official Documentation](https://kubernetes.io/docs/)
+- [Kubernetes Upgrade Documentation](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/)
+- [Kubernetes API Deprecation Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/)
+- [FastAPI Documentation](https://fastapi.tiangolo.com/)
+- [Google AI Studio](https://aistudio.google.com/)
+
+---
+
+## Author
+
+**Sakeena Bi**
+
+GitHub: [@sakeenabi03](https://github.com/sakeenabi03)
+
+Project: [KubePilot AI](https://github.com/sakeenabi03/Kubepilot-AI)
+
+---
+
+\<p align="center">
+&#x20; \<strong>🚀 KubePilot AI\</strong>
+&#x20; \<br />
+&#x20; Making Kubernetes upgrades more predictable, transparent, and intelligent.
+&#x20; \<br />\<br />
+&#x20; \<i>Assess first. Understand the risks. Upgrade with confidence.\</i>
+\</p>
