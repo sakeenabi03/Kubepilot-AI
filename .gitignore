@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Env & secrets
+.env
+.env.gemini
+.env.*.local
+
+# Reports (generated)
+reports/*.md
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
