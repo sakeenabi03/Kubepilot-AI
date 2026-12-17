@@ -1,7 +1,20 @@
 
 # KubePilot AI — Intelligent Kubernetes Upgrade Readiness Platform
 
-\<p align="center">   \<strong>Know the risks before you upgrade.\</strong>   \<br />   An AI-powered Kubernetes upgrade readiness and compatibility assessment platform with a real-time web dashboard.   \<br />\<br />   \<a href="[https://github.com/sakeenabi03/Kubepilot-AI](https://github.com/sakeenabi03/Kubepilot-AI)">     \<img src="[https://img.shields.io/badge/GitHub-KubePilot%20AI-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-KubePilot%20AI-181717?style=for-the-badge\&logo=github)" alt="GitHub" />   \</a>   \<img src="[https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" alt="Python" />   \<img src="[https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge\&logo=fastapi\&logoColor=white)" alt="FastAPI" />   \<img src="[https://img.shields.io/badge/Kubernetes-Integration-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white](https://img.shields.io/badge/Kubernetes-Integration-326CE5?style=for-the-badge\&logo=kubernetes\&logoColor=white)" alt="Kubernetes" />   \<img src="[https://img.shields.io/badge/AI-Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white](https://img.shields.io/badge/AI-Google%20Gemini-8E75B2?style=for-the-badge\&logo=googlegemini\&logoColor=white)" alt="Google Gemini" /> \</p>
+<p align="center">
+<strong>Know the risks before you upgrade.</strong>
+<br />
+An AI-powered Kubernetes upgrade readiness and compatibility assessment platform with a real-time web dashboard.
+<br /><br />
+
+<a href="https://github.com/sakeenabi03/Kubepilot-AI">
+<img src="https://img.shields.io/badge/GitHub-KubePilot%20AI-181717?style=for-the-badge&logo=github" alt="GitHub" />
+</a>
+<img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+<img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+<img src="https://img.shields.io/badge/Kubernetes-Integration-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Kubernetes" />
+<img src="https://img.shields.io/badge/AI-Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini" />
+</p>
 
 ---
 
@@ -55,14 +68,6 @@ Monitor the remaining assessment steps, inspect command execution results, and r
 ### 3. Final Assessment & Readiness Report
 
 Review the final upgrade decision, readiness score, confidence score, risk findings, and detailed AI-generated assessment report.
-
-
-
-### 🎬 Working Demo
-
-See KubePilot AI in action:
-
-[▶ Watch the complete application demo](docs/demo.mp4)
 
 ---
 
@@ -716,10 +721,10 @@ Project: [KubePilot AI](https://github.com/sakeenabi03/Kubepilot-AI)
 
 ---
 
-\<p align="center">
-&#x20; \<strong>🚀 KubePilot AI\</strong>
-&#x20; \<br />
-&#x20; Making Kubernetes upgrades more predictable, transparent, and intelligent.
-&#x20; \<br />\<br />
-&#x20; \<i>Assess first. Understand the risks. Upgrade with confidence.\</i>
-\</p>
+<p align="center">
+<strong>🚀 KubePilot AI</strong>
+<br />
+Making Kubernetes upgrades more predictable, transparent, and intelligent.
+<br /><br />
+<em>Assess first. Understand the risks. Upgrade with confidence.</em>
+</p>
